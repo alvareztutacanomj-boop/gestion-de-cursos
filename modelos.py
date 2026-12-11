@@ -1,79 +1,84 @@
 # modelos.py
 
-class Producto:
-    def __init__(self, id_prod, nombre, precio, stock):
-        self.id_prod = id_prod
-        self.nombre = nombre
-        self.precio = precio
-        self.stock = stock
+class Programa:
+    def __init__(self, nombre_programa, facultad):
+        self.nombre_programa = nombre_programa.strip()
+        self.facultad = facultad.strip()
 
     def to_dict(self):
         return {
-            "id_prod": self.id_prod,
-            "nombre": self.nombre,
-            "precio": self.precio,
-            "stock": self.stock
+            "nombre_programa": self.nombre_programa,
+            "facultad": self.facultad,
         }
 
 
-class Cliente:
-    def __init__(self, dni, nombre, tipo_cliente="Regular"):
-        self.dni = dni
-        self.nombre = nombre
-        self.tipo_cliente = tipo_cliente
+class Ciclo:
+    def __init__(self, codigo_ciclo, descripcion):
+        self.codigo_ciclo = codigo_ciclo.strip().upper()
+        self.descripcion = descripcion.strip()
 
     def to_dict(self):
         return {
-            "dni": self.dni,
-            "nombre": self.nombre,
-            "tipo_cliente": self.tipo_cliente
+            "codigo_ciclo": self.codigo_ciclo,
+            "descripcion": self.descripcion,
         }
 
 
-class Vendedor:
-    def __init__(self, id_vendedor, nombre, turno, ventas_acumuladas=0.0):
-        self.id_vendedor = id_vendedor
-        self.nombre = nombre
-        self.turno = turno
-        self.ventas_acumuladas = ventas_acumuladas
+class Docente:
+    def __init__(self, nombres, apellidos, correo=None):
+        self.nombres = nombres.strip()
+        self.apellidos = apellidos.strip()
+        self.correo = correo.strip() if correo else None
 
     def to_dict(self):
         return {
-            "id_vendedor": self.id_vendedor,
-            "nombre": self.nombre,
-            "turno": self.turno,
-            "ventas_acumuladas": self.ventas_acumuladas
+            "nombres": self.nombres,
+            "apellidos": self.apellidos,
+            "correo": self.correo,
         }
 
 
-class Factura:
-    def __init__(self, nro_factura, dni_cliente, id_vendedor, total):
-        self.nro_factura = nro_factura
-        self.dni_cliente = dni_cliente
-        self.id_vendedor = id_vendedor
-        self.total = total
+class Curso:
+    def __init__(self, codigo, nombrecurso, creditos, ht, hp, ciclo, programa, id_ciclo=None, id_programa=None):
+        self.codigo = codigo.strip().upper()
+        self.nombrecurso = nombrecurso.strip()
+        self.creditos = int(creditos)
+        self.ht = int(ht)
+        self.hp = int(hp)
+        self.ciclo = ciclo.strip()
+        self.programa = programa.strip()
+        self.id_ciclo = id_ciclo
+        self.id_programa = id_programa
+
+    @property
+    def horas_totales(self):
+        return self.ht + self.hp
 
     def to_dict(self):
         return {
-            "nro_factura": self.nro_factura,
-            "dni_cliente": self.dni_cliente,
-            "id_vendedor": self.id_vendedor,
-            "total": self.total
+            "codigo": self.codigo,
+            "nombrecurso": self.nombrecurso,
+            "creditos": self.creditos,
+            "ht": self.ht,
+            "hp": self.hp,
+            "ciclo": self.ciclo,
+            "programa": self.programa,
+            "id_ciclo": self.id_ciclo,
+            "id_programa": self.id_programa,
         }
 
 
-class DetalleVenta:
-    def __init__(self, nro_factura, id_prod, cantidad, subtotal):
-        # Nota: id_detalle no se envía porque es SERIAL (autoincremental en Supabase)
-        self.nro_factura = nro_factura
-        self.id_prod = id_prod
-        self.cantidad = cantidad
-        self.subtotal = subtotal
+class AsignacionCurso:
+    def __init__(self, codigo_curso, seccion, aula, id_docente=None):
+        self.codigo_curso = codigo_curso.strip().upper()
+        self.id_docente = id_docente
+        self.seccion = seccion.strip().upper()
+        self.aula = aula.strip().upper()
 
     def to_dict(self):
         return {
-            "nro_factura": self.nro_factura,
-            "id_prod": self.id_prod,
-            "cantidad": self.cantidad,
-            "subtotal": self.subtotal
+            "codigo_curso": self.codigo_curso,
+            "id_docente": self.id_docente,
+            "seccion": self.seccion,
+            "aula": self.aula,
         }

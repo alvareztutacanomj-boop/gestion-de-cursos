@@ -4,8 +4,8 @@ from supabase import create_client, Client
 # ==========================================
 # 1. CONEXIÓN A SUPABASE
 # ==========================================
-URL = "https://jjpkxnddsqsraihprfdy.supabase.co"
-KEY = "sb_publishable_wQI0P8EQtBVfLrHJSbpNLQ_NZu0EqP7"
+URL = "https://eycfllqgqzoggbdcrxqm.supabase.co"
+KEY = "sb_publishable_KmMxa7rZ4boSYYolbHkutA_mp6jRqPF"
 
 db: Client = create_client(URL, KEY)
 
@@ -48,7 +48,7 @@ def pedir_float(mensaje, minimo=0.0):
                 continue
             return numero
         except ValueError:
-            print("❌ Error: Ingresa un número decimal válido (Ej. 25.50).")
+            print("❌ Error: Ingresa un número decimal válido (Ej. 3.5).")
 
 
 # ==========================================
